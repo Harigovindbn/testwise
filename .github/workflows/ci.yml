@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Tests (statistics, engine, simulator, frozen engine, results reproduce)
+        run: npm test
+      - name: Sample data rebuilds byte for byte
+        run: |
+          node scripts/make_sample.mjs
+          git diff --exit-code data/
+      - name: Dev evaluation and A/A calibration reproduce
+        run: |
+          node scripts/evaluate.mjs dev > /dev/null
+          node scripts/calibration_aa.mjs > /dev/null
+          git diff --exit-code eval/
+      - name: Held-out set reproduces (prints the result; the stored first run is never overwritten)
+        run: |
+          node scripts/make_holdout.mjs
+          git diff --exit-code eval/holdout_scenarios.json
+          node scripts/evaluate.mjs holdout > /dev/null
