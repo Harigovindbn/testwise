@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TestWise: A/B test analyser with trust checks</title>
+  <meta name="description" content="Upload A/B test results. TestWise checks whether the result can be trusted (sample ratio mismatch, stopping early, novelty, guardrails), then reports lift with confidence intervals, CUPED and power. Runs in your browser." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%233b5bdb%22/%3E%3Cpath d=%22M8 17l5 5 11-12%22 stroke=%22white%22 stroke-width=%224%22 fill=%22none%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="web/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>TestWise</h1>
+        <p class="tagline">A/B test analysis that checks whether a result can be trusted <em>before</em> it tells you who won. Runs in your browser; your file never leaves this tab.</p>
+      </div>
+      <nav class="top-links">
+        <a href="https://github.com/Harigovindbn/testwise#how-accurate-is-it">How accurate is it?</a>
+        <a href="https://github.com/Harigovindbn/testwise">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="data-card">
+      <div class="card-head">
+        <h2>1. Your experiment</h2>
+        <span class="muted" id="data-source">Loading sample…</span>
+      </div>
+      <div class="samples" role="group" aria-label="Sample experiments">
+        <span class="muted">Try a sample:</span>
+        <button type="button" class="chip-btn" data-sample="checkout">One-page checkout</button>
+        <button type="button" class="chip-btn" data-sample="srm">Recommendations widget</button>
+        <button type="button" class="chip-btn" data-sample="novelty">Home banner redesign</button>
+      </div>
+      <div class="data-grid">
+        <div class="field wide">
+          <label for="file">Results file <span class="muted">(CSV, one row per user: variant, metric; optional date, pre_metric, guardrail_*)</span></label>
+          <input type="file" id="file" accept=".csv,.txt" />
+        </div>
+        <div class="field">
+          <label for="mde">Smallest lift worth detecting</label>
+          <div class="suffix"><input type="number" id="mde" value="10" min="0.5" max="200" step="0.5" /><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="split">Designed share of users in B</label>
+          <div class="suffix"><input type="number" id="split" value="50" min="1" max="99" step="1" /><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="planned">Planned total users <span class="muted">(blank = work it out)</span></label>
+          <input type="number" id="planned" min="100" step="100" placeholder="auto" />
+        </div>
+        <div class="field check">
+          <label><input type="checkbox" id="cuped" checked /> Use pre-period data (CUPED) if the file has it</label>
+        </div>
+      </div>
+      <div id="guard-dirs" class="guard-dirs"></div>
+      <div class="data-actions">
+        <a class="link" href="data/sample_checkout.csv" download>Download a sample CSV to see the format</a>
+      </div>
+      <ul class="warnings" id="warnings"></ul>
+    </section>
+
+    <section id="verdict" class="verdict" aria-live="polite"></section>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><h2>2. Can you trust it?</h2></div>
+        <ul class="checks" id="checks"></ul>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>3. Result</h2><span class="muted" id="metric-name"></span></div>
+        <div id="result"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>4. Lift over time</h2>
+        <span class="muted">Cumulative lift with 95% interval (line, band) and each day's own lift (dots)</span>
+      </div>
+      <div id="chart" class="chart"></div>
+      <p class="note" id="chart-note"></p>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><h2>5. Guardrail metrics</h2></div>
+        <div id="guardrails"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>6. Power and sample size</h2></div>
+        <div id="power"></div>
+        <details class="planner">
+          <summary>Plan a new test</summary>
+          <div class="plan-grid">
+            <div class="field"><label for="p-base">Current rate or mean</label><input type="number" id="p-base" value="5" step="any" /></div>
+            <div class="field"><label for="p-kind">Metric type</label>
+              <select id="p-kind"><option value="binary">Conversion rate (%)</option><option value="mean">Average value</option></select></div>
+            <div class="field"><label for="p-sd">Std deviation <span class="muted">(average value only)</span></label><input type="number" id="p-sd" value="40" step="any" /></div>
+            <div class="field"><label for="p-mde">Smallest lift (%)</label><input type="number" id="p-mde" value="10" step="any" /></div>
+            <div class="field"><label for="p-traffic">Users per day</label><input type="number" id="p-traffic" value="3000" step="any" /></div>
+          </div>
+          <p class="plan-out" id="plan-out"></p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Built by Harigovind B Nair with Claude as a coding partner · <a href="https://github.com/Harigovindbn/testwise">Source and accuracy results on GitHub</a> · MIT licence. Sample data is synthetic.</p>
+  </footer>
+
+  <script type="module" src="web/app.js"></script>
+</body>
+</html>

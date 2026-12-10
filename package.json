@@ -1,0 +1,14 @@
+{
+  "name": "testwise",
+  "version": "1.0.0",
+  "description": "A/B test analyser that checks whether a result can be trusted before reporting lift. Runs in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Harigovind B Nair",
+  "scripts": {
+    "test": "node --test",
+    "sample": "node scripts/make_sample.mjs",
+    "eval:dev": "node scripts/evaluate.mjs dev"
+  },
+  "engines": { "node": ">=20" }
+}
