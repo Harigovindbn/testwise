@@ -1,0 +1,136 @@
+{
+ "harmful_ships_by_kind": {
+  "aa": 5,
+  "srm": 43,
+  "novelty": 8,
+  "guardrail": 6
+ },
+ "srm_detection_by_gap_pts": [
+  {
+   "range": "0-0.25",
+   "n": 28,
+   "rate": 0
+  },
+  {
+   "range": "0.25-0.5",
+   "n": 35,
+   "rate": 0.1714
+  },
+  {
+   "range": "0.5-1",
+   "n": 32,
+   "rate": 0.5
+  },
+  {
+   "range": "1-5",
+   "n": 5,
+   "rate": 1
+  }
+ ],
+ "novelty_detection_by_tau_days": [
+  {
+   "range": "2-3",
+   "n": 34,
+   "rate": 0.4706
+  },
+  {
+   "range": "3-4",
+   "n": 30,
+   "rate": 0.4333
+  },
+  {
+   "range": "4-5.01",
+   "n": 36,
+   "rate": 0.3611
+  }
+ ],
+ "novelty_false_alarm_clean_by_days": [
+  {
+   "days": 10,
+   "n": 218,
+   "rate": 0.0092
+  },
+  {
+   "days": 14,
+   "n": 227,
+   "rate": 0.0132
+  },
+  {
+   "days": 21,
+   "n": 205,
+   "rate": 0.0146
+  }
+ ],
+ "guardrail_detection_by_harm": [
+  {
+   "range": "0.1-0.15",
+   "n": 15,
+   "rate": 0.6
+  },
+  {
+   "range": "0.15-0.2",
+   "n": 24,
+   "rate": 0.875
+  },
+  {
+   "range": "0.2-0.3001",
+   "n": 36,
+   "rate": 0.9167
+  }
+ ],
+ "power_at_mde_by_metric": [
+  {
+   "metric": "binary",
+   "n": 154,
+   "detected": 0.8571
+  },
+  {
+   "metric": "revenue",
+   "n": 96,
+   "detected": 0.75
+  }
+ ],
+ "coverage_by_metric": [
+  {
+   "metric": "binary",
+   "n": 411,
+   "plain": 0.9538
+  },
+  {
+   "metric": "revenue",
+   "n": 239,
+   "plain": 0.9331
+  }
+ ],
+ "coverage_by_split": [
+  {
+   "split": 0.5,
+   "n": 372,
+   "plain": 0.9435
+  },
+  {
+   "split": 0.2,
+   "n": 149,
+   "plain": 0.953
+  },
+  {
+   "split": 0.1,
+   "n": 129,
+   "plain": 0.9457
+  }
+ ],
+ "srm_false_alarms": [
+  {
+   "id": "holdout-0038",
+   "kind": "aa",
+   "split": 0.5,
+   "gap_pts": 0.944
+  },
+  {
+   "id": "holdout-0627",
+   "kind": "random",
+   "split": 0.1,
+   "gap_pts": 0.287
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "frozen_at": "2026-12-10T06:29:12.930Z",
+  "note": "Engine and dev set frozen before the held-out scenarios were written.",
+  "files": {
+    "src/stats.js": "86ebb52df92872691cd09934823273dbe0cd1daf76e6efe9faa896fdac2cfd37",
+    "src/engine.js": "1119eac0ba1c2aad9b76bb9849e83d5a41172536f27f7cacebc9da3e03315ae8",
+    "src/simulate.js": "cb5df1f595de44adabc5122cc83d3ce4f383669160d0f528dd8e0daf521b6f3e",
+    "scripts/eval_lib.mjs": "4dfbdc1a10c3c3c7efc0f7911ec312db485a0ec0f397cc9bb489079da63ce77b",
+    "scripts/configs.mjs": "fe8cd2288dfa4999d37f453552f808fa2ea0b45561fb6a47f86e6fade6be04b2",
+    "eval/dev_scenarios.json": "b41275ec802bb96a7f3ac97e54f06779a7384e45f276861a80a3bb93defc6709"
+  }
+}

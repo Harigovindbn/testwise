@@ -1,0 +1,19 @@
+{
+ "experiments": 800,
+ "false_positive_rate_aa": {
+  "plain": 0.0513,
+  "cuped": 0.0468,
+  "n": 800
+ },
+ "ci_coverage_95": {
+  "plain": 0.9488,
+  "cuped": 0.9532,
+  "n_plain": 800,
+  "n_cuped": 470
+ },
+ "peeking_aa": {
+  "daily_peeking_false_positive_rate": 0.2113,
+  "testwise_false_ship_rate": 0.0225,
+  "n": 800
+ }
+}
